@@ -28,6 +28,7 @@ public class VisionSensor : MonoBehaviour
     public event Action TargetSpotted;
 
     private Transform target;
+    private PlayerMovement playerMovement;
     private float nextCheckTime;
 
     private void Start()
@@ -36,6 +37,7 @@ public class VisionSensor : MonoBehaviour
         if (player != null)
         {
             target = player.transform;
+            playerMovement = player.GetComponent<PlayerMovement>();
         }
         else
         {
@@ -68,9 +70,11 @@ public class VisionSensor : MonoBehaviour
     {
         Vector3 eye = GetEyePosition();
 
+        float heightScale = playerMovement != null ? playerMovement.HeightRatio : 1f;
+
         foreach (float height in targetPointHeights)
         {
-            Vector3 point = target.position + Vector3.up * height;
+            Vector3 point = target.position + Vector3.up * height * heightScale;
             Vector3 toPoint = point - eye;
             float distance = toPoint.magnitude;
 
