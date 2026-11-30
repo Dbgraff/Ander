@@ -691,7 +691,8 @@ Transform:
   m_LocalPosition: {x: -1.208, y: 0.869, z: -1.219}
   m_LocalScale: {x: 0.5, y: 0.9, z: 0.5}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 478796636}
   m_Father: {fileID: 951705098}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!136 &95932532
@@ -788,7 +789,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VisionSensor
   viewDistance: 8
   viewAngle: 90
-  eyeHeight: 1.6
+  eyeHeight: 1.4
+  eyePoint: {fileID: 478796636}
   checkInterval: 0.1
   visionMask:
     serializedVersion: 2
@@ -797,7 +799,7 @@ MonoBehaviour:
   targetPointHeights:
   - 0.3
   - 1
-  - 1.6
+  - 1.4
 --- !u!114 &95932536
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -805,7 +807,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 95932530}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9f447fe222e67b645a97d529d5874049, type: 3}
   m_Name: 
@@ -6008,6 +6010,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 444787626}
   m_CullTransparentMesh: 1
+--- !u!1 &478796635
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 478796636}
+  m_Layer: 10
+  m_Name: EyePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &478796636
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 478796635}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.754, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 95932531}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &504277069
 GameObject:
   m_ObjectHideFlags: 0

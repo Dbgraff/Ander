@@ -13,6 +13,8 @@ public class VisionSensor : MonoBehaviour
     [Tooltip("¬ысота глаз над позицией врага")]
     [SerializeField] private float eyeHeight = 1.6f;
 
+    [SerializeField] private Transform eyePoint;
+
     [Tooltip("„астота проверка зрени€")]
     [SerializeField] private float checkInterval = 0.1f;
 
@@ -52,9 +54,19 @@ public class VisionSensor : MonoBehaviour
         IsSeeingTarget = sees;
     }
 
+    private Vector3 GetEyePosition()
+    {
+        return eyePoint != null ? eyePoint.position : transform.position + Vector3.up * eyeHeight;
+    }
+
+    /// <summary>
+    /// ѕроверка трех условий: рассто€ние, угол, пр€ма€ видимость
+    /// ƒостаточно, чтобы хот€ бы одна точка тела игрока прошла все три
+    /// </summary>
+    /// <returns></returns>
     public bool CanSeeTarget()
     {
-        Vector3 eye = transform.position + Vector3.up * eyeHeight;
+        Vector3 eye = GetEyePosition();
 
         foreach (float height in targetPointHeights)
         {
@@ -68,19 +80,27 @@ public class VisionSensor : MonoBehaviour
             if (flat.sqrMagnitude > 0.0001f &&
                 Vector3.Angle(transform.forward, flat) > viewAngle * 0.5f) continue;
 
-            if (Physics.Raycast(eye, toPoint / distance, out RaycastHit hit,
-                distance + 0.1f, visionMask, QueryTriggerInteraction.Ignore))
-            {
-                if (hit.transform == target || hit.transform.IsChildOf(target))
-                    return true;
-            }
+
+            bool hitSomething = Physics.Raycast(eye, toPoint / distance, out RaycastHit hit,
+                distance + 0.1f, visionMask, QueryTriggerInteraction.Ignore);
+
+            bool visible = hitSomething &&
+                (hit.transform == target || hit.transform.IsChildOf(target));
+
+            Debug.DrawLine(eye, hitSomething ? hit.point : point,
+                visible ? Color.green : Color.red, checkInterval);
+
+            if (visible) return true;
         }
         return false;
     }
 
+    /// <summary>
+    /// –исует конус зрени€
+    /// </summary>
     private void OnDrawGizmosSelected()
     {
-        Vector3 eye = transform.position - Vector3.up * eyeHeight;
+        Vector3 eye = GetEyePosition();
         Gizmos.color = IsSeeingTarget ? Color.red : Color.yellow;
 
         float half = viewAngle * 0.5f;
