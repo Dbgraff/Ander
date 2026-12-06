@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(NavMeshAgent))]
 [RequireComponent(typeof(VisionSensor))]
+[RequireComponent(typeof(DetectionMeter))]
 public class EnemyPatrol : MonoBehaviour
 {
     public enum State { Patrol, Wait, Caught }
@@ -30,24 +31,24 @@ public class EnemyPatrol : MonoBehaviour
     public event Action PlayerCaught;
 
     private NavMeshAgent agent;
-    private VisionSensor vision;
+    private DetectionMeter meter;
     private int currentIndex;
     private float waitTimer;
 
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
-        vision = GetComponent<VisionSensor>();
+        meter = GetComponent<DetectionMeter>();
     }
 
     private void OnEnable()
     {
-        vision.TargetSpotted += HandleTargetSpotted;
+        meter.Detected += HandleTargetSpotted;
     }
 
     private void OnDisable()
     {
-        vision.TargetSpotted -= HandleTargetSpotted;
+        meter.Detected -= HandleTargetSpotted;
     }
 
     private void Start()
